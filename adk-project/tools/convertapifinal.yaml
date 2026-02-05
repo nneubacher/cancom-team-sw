@@ -1,0 +1,61 @@
+openapi: 3.0.1
+info:
+  title: PDF Converter Universal
+  description: Converts any text-based content (Markdown, HTML, Text) provided as Base64 to a PDF.
+  version: v1.0.0
+servers:
+  - url: https://v2.convertapi.com
+paths:
+  /convert/any/to/pdf:
+    post:
+      operationId: convertBase64ToPdf
+      summary: Convert File to PDF
+      description: Takes a Base64 encoded string (e.g. from a Markdown or Text file) and converts it to PDF.
+      security:
+        - convertApiAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - File
+                - FileName
+                - StoreFile
+              properties:
+                File:
+                  type: string
+                  description: >
+                    REQUIRED. You MUST paste the Base64 string received 
+                    from the 'convert_safe_to_base64' tool here. 
+                    If this is empty, the call will fail.
+                FileName:
+                  type: string
+                  description: The name of the source file including extension (e.g. 'summary.md' or 'contract.html'). This determines how the text is rendered.
+                  default: document.md
+                StoreFile:
+                  type: boolean
+                  description: Must be set to true.
+                  default: true
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Files:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        Url:
+                          type: string
+                          description: The download link.
+components:
+  securitySchemes:
+    convertApiAuth:
+      type: http
+      scheme: bearer
