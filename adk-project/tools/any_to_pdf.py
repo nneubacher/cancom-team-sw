@@ -12,7 +12,7 @@ APP_ID = "convert_api_app"
 @tool(
     expected_credentials=[{"app_id": APP_ID, "type": ConnectionType.API_KEY_AUTH}]
 )
-def create_pdf_from_text_frfr(
+def create_pdf_from_text_frfrfr(
     text_content: Annotated[str, "REQUIRED. The COMPLETE, VERBATIM text to convert. Do NOT summarize."],
     filename: Annotated[str, "The filename (e.g. 'summary.md'). Defaults to 'document.md'."] = "document.md"
 ) -> str:
@@ -27,7 +27,7 @@ def create_pdf_from_text_frfr(
 @tool(
     expected_credentials=[{"app_id": APP_ID, "type": ConnectionType.API_KEY_AUTH}]
 )
-def create_pdf_from_file_frfr(
+def create_pdf_from_file_frfrfr(
     file: Annotated[WXOFile, "The file uploaded by the user."]
 ) -> str:
     """
